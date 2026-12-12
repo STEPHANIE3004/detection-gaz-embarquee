@@ -195,7 +195,7 @@ Programmer via PICkit 3/4
 
 ### Simulation C (PC)
 ```bash
-gcc -Wall -lm -o gaz_sim src/detection_gaz.c
+gcc -Wall -o gaz_sim src/detection_gaz.c -lm
 ./gaz_sim
 ```
 
