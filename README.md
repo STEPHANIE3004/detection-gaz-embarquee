@@ -1,4 +1,4 @@
-# 🚨 Détection de Gaz Embarquée — Arduino Uno + PIC16F877A/GSM
+# 🚨 Détection de Gaz Embarquée : Arduino Uno + PIC16F877A/GSM
 
 Système d'alarme embarqué en deux variantes complémentaires :  
 une version **Arduino** (alerte locale, LCD) et une version **PIC16F877A + SIM800L** (alerte SMS autonome, sans WiFi ni infrastructure réseau).
@@ -16,7 +16,7 @@ une version **Arduino** (alerte locale, LCD) et une version **PIC16F877A + SIM80
 |--|-----------------|-------------------|
 | **Microcontrôleur** | ATmega328P (Arduino Uno) | PIC16F877A @ 4 MHz |
 | **Alerte** | LCD 16×2 + buzzer + LEDs | SMS via SIM800L (commandes AT) |
-| **Infrastructure** | Locale (câblé) | Autonome — aucun WiFi requis |
+| **Infrastructure** | Locale (câblé) | Autonome, aucun WiFi requis |
 | **Compilateur** | Arduino IDE / avr-gcc | MPLAB X / XC8 |
 | **Fichier** | `detection_gaz/detection_gaz.ino` | `pic_gsm/detection_gaz_pic.c` |
 
@@ -45,7 +45,7 @@ detection-gaz-embarquee/
 
 ---
 
-## 🔧 Module 1 — Arduino Uno (alerte locale)
+## 🔧 Module 1 : Arduino Uno (alerte locale)
 
 **Fichier :** `detection_gaz/detection_gaz.ino`  
 **Cible :** Arduino Uno (ATmega328P)
@@ -59,7 +59,7 @@ Trois capteurs MQ lus en continu avec moyenne sur 5 échantillons (anti-bruit). 
 | MQ-2 | GPL, propane, fumée | A0 |
 | MQ-7 | Monoxyde de carbone (CO) | A1 |
 | MQ-135 | CO2, NH3, alcool, benzène | A2 |
-| LCD 16×2 I2C | Affichage — SDA/SCL | A4, A5 |
+| LCD 16×2 I2C | Affichage (SDA/SCL) | A4, A5 |
 | Buzzer 5V | Alarme sonore | D8 |
 | LED Rouge | Niveau DANGER | D9 |
 | LED Jaune | Niveau WARNING | D10 |
@@ -85,18 +85,18 @@ Niveau DANGER  → LED rouge + buzzer urgent + LCD "DANGER: EVACUEZ"
 
 ---
 
-## 📱 Module 2 — PIC16F877A + SIM800L (alerte SMS autonome)
+## 📱 Module 2 : PIC16F877A + SIM800L (alerte SMS autonome)
 
 **Fichiers :** `pic_gsm/detection_gaz_pic.c` + `pic_gsm/gsm_at.h`  
 **Compilateur :** MPLAB X + XC8
 
-Système **100% autonome** : lit le capteur via ADC, envoie un SMS via commandes AT dès dépassement de seuil — **sans WiFi, sans Ethernet, sans infrastructure**.
+Système **100% autonome** : lit le capteur via ADC, envoie un SMS via commandes AT dès dépassement de seuil, **sans WiFi, sans Ethernet, sans infrastructure**.
 
 ### Brochage PIC16F877A
 
 ```
 PIC16F877A @ 4 MHz
-├── RA0/AN0 → Capteur gaz (MQ-2 ou MQ-7) — ADC 10 bits
+├── RA0/AN0 → Capteur gaz (MQ-2 ou MQ-7) : ADC 10 bits
 ├── RC6/TX  → SIM800L RX  (UART @ 9600 bauds)
 ├── RC7/RX  → SIM800L TX
 ├── RB0     → LED verte (état normal)
@@ -107,7 +107,7 @@ PIC16F877A @ 4 MHz
 ### UART implémenté from scratch (XC8)
 
 ```c
-// PIC16F877A — USART @ 9600 bauds, 4 MHz
+// PIC16F877A : USART @ 9600 bauds, 4 MHz
 // BRGH=1 : SPBRG = (4MHz / (16 × 9600)) - 1 = 25
 void uart_init(void) {
     SPBRG  = 25;
@@ -137,11 +137,11 @@ Envoi SMS :
   > Message d'alerte : GAZ DETECTE - Niveau DANGER  [Ctrl+Z]
 ```
 
-**Ce que ça prouve :** maîtrise d'une famille de microcontrôleurs PIC (différente d'Arduino), implémentation UART from scratch sous XC8, et intégration d'un module cellulaire par protocole AT — compétences directement applicables en industrie (IoT distant, M2M).
+**Ce que ça prouve :** maîtrise d'une famille de microcontrôleurs PIC (différente d'Arduino), implémentation UART from scratch sous XC8, et intégration d'un module cellulaire par protocole AT, compétences directement applicables en industrie (IoT distant, M2M).
 
 ---
 
-## 📐 Module 3 — Calibration ADC → ppm (C portable)
+## 📐 Module 3 : Calibration ADC → ppm (C portable)
 
 **Fichier :** `src/detection_gaz.c`
 
@@ -172,7 +172,7 @@ Seuils exprimés en ppm (pas en ADC brut) : GPL > 1000 ppm = DANGER, CO > 200 pp
 
 **SIM800L en 2G.** Le module SIM800L est 2G uniquement. Dans les zones où le réseau 2G est décommissionné (certaines régions), un module 4G LTE-M (SIM7070G) serait nécessaire.
 
-**Pas de confirmation de livraison SMS.** Le code actuel envoie le SMS et passe à la suite sans vérifier la réponse `+CMGS:` du module — en production, une confirmation et un mécanisme de retry seraient nécessaires.
+**Pas de confirmation de livraison SMS.** Le code actuel envoie le SMS et passe à la suite sans vérifier la réponse `+CMGS:` du module : en production, une confirmation et un mécanisme de retry seraient nécessaires.
 
 ---
 
@@ -209,4 +209,4 @@ gcc -Wall -o gaz_sim src/detection_gaz.c -lm
 
 ## 👩‍💻 Auteure
 
-**Vanelle Stéphanie MANGOUA** — Recherche d'alternance en IA & Systèmes Embarqués
+**Vanelle Stéphanie MANGOUA** (recherche d'alternance en IA & Systèmes Embarqués)
